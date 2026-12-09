@@ -22,11 +22,15 @@
 // phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols -- plugin bootstrap.
 declare(strict_types=1);
 
+use Dwnload\EddSoftwareLicenseManager\Edd\LicenseManager;
+use Dwnload\WpSettingsApi\WpSettingsApi;
 use HideAndCatchEmail\Plugin as Core;
 use HideAndCatchEmailPro\Block;
 use HideAndCatchEmailPro\CoreRequirementNotice;
 use HideAndCatchEmailPro\Features;
+use HideAndCatchEmailPro\LicenseNotice;
 use HideAndCatchEmailPro\Pro;
+use HideAndCatchEmailPro\Settings;
 use HideAndCatchEmailPro\Submissions;
 use HideAndCatchEmailPro\SubmissionsColumn;
 use HideAndCatchEmailPro\SubmissionsMetaBox;
@@ -52,10 +56,18 @@ $plugin
     ->addIfCondition(DisablePluginUpdateCheck::class, $is_composer_install)
     ->addIfCondition(DisablePluginAutoUpdates::class, $is_composer_install)
     ->add(new CoreRequirementNotice())
-    ->add(new GitHubUpdateChecker(Pro::GITHUB_REPOSITORY));
+    ->add(new GitHubUpdateChecker(Pro::GITHUB_REPOSITORY))
+    ->add(new LicenseManager($plugin, Pro::getLicenseData()))
+    ->add(new LicenseNotice());
 
 // The free plugin fires this once its services are ready; Pro's features all build on them.
 add_action('hace_loaded', static function (Core $core) use ($plugin): void {
+    // Without a valid license only the block loads, so content that is already gated stays hidden.
+    if (!Pro::isLicensed()) {
+        $plugin->add(new Block(licensed: false))->initialize();
+        return;
+    }
+
     $submissions = new Submissions();
     $plugin
         ->add(new Features())
@@ -72,3 +84,8 @@ add_action('hace_loaded', static function (Core $core) use ($plugin): void {
 });
 
 add_action('plugins_loaded', $plugin->initialize(...));
+
+// The settings page (home of the License section) translates its titles, so build it on `init`.
+add_action('init', static function () use ($plugin): void {
+    $plugin->addOnHook(WpSettingsApi::class, 'init', 5, true, [Settings::getPluginSettings($plugin)]);
+}, 2);

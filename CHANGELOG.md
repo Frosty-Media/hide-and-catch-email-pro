@@ -18,6 +18,7 @@ Rebuilt for PHP 8.4+ and WordPress 6.7+ as an add-on for the free [Hide & Catch 
 - "Use a different email" link on the verification step.
 - Rate limiting and accessible, inline error messages.
 - Overridable `form-verify.php` template (copy it to `your-theme/hide-and-catch-email/`).
+- License activation (Settings → Hide & Catch Email Pro) with [EDD Software License Manager](https://github.com/dwnload/EddSoftwareLicenseManager). Pro's features need an active, valid Frosty Media license; existing Hidden Content blocks keep their content hidden without one.
 - Updates from [GitHub releases](https://github.com/Frosty-Media/hide-and-catch-email-pro/releases): each release attaches `hide-and-catch-email-pro.zip`, with its dependencies bundled. Composer installs leave updates to Composer.
 
 ### Changed
