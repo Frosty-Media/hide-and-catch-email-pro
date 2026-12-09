@@ -3,7 +3,7 @@
 **Contributors:** austyfrosty
 **Requires at least:** 6.7
 **Tested up to:** 7.2
-**Requires PHP:** 8.3
+**Requires PHP:** 8.4
 **Requires Plugins:** [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) 1.0.0 or newer
 **Version:** 2.0.0
 **License:** [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -48,6 +48,8 @@ Visitors who unlock a post receive a `hace_unlocked_{post ID}` cookie, and visit
 1. Install and activate the free [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) plugin.
 2. Upload the `hide-and-catch-email-pro` folder to `/wp-content/plugins/` and activate it.
 3. Edit a post and use the Hide & Catch Email box, or add the Hidden Content (Email Gate) block.
+
+Installing from a clone of this repository? Run `composer install --no-dev` in the plugin folder first, so its dependencies (`vendor/`) are in place.
 
 ## Frequently Asked Questions
 

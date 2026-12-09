@@ -1,45 +1,45 @@
 {
-	"name": "thefrosty/hide-and-catch-email-pro",
-	"description": "Pro add-on for Hide & Catch Email: email verification, a submissions log and column, and a Hidden Content block.",
-	"type": "wordpress-plugin",
-	"license": "GPL-2.0-or-later",
-	"homepage": "https://frosty.media/plugins/wordpress-lead-generation/",
-	"authors": [
-		{
-			"name": "Austin Passy",
-			"homepage": "https://austin.passy.co"
-		}
-	],
-	"keywords": [
-		"wordpress",
-		"wordpress-plugin",
-		"lead-generation",
-		"gated-content"
-	],
-	"require": {
-		"php": ">=8.3",
-		"composer/installers": "^2.0"
-	},
-	"require-dev": {
-		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-		"phpcompatibility/phpcompatibility-wp": "^2.1",
-		"wp-coding-standards/wpcs": "^3.1"
-	},
-	"autoload": {
-		"psr-4": {
-			"HideAndCatchEmailPro\\": "src/"
-		}
-	},
-	"config": {
-		"allow-plugins": {
-			"composer/installers": true,
-			"dealerdirect/phpcodesniffer-composer-installer": true
-		},
-		"sort-packages": true
-	},
-	"scripts": {
-		"lint": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l",
-		"phpcs": "phpcs --standard=WordPress --extensions=php --ignore=vendor/ .",
-		"phpcbf": "phpcbf --standard=WordPress --extensions=php --ignore=vendor/ ."
-	}
+  "name": "frosty-media/hide-and-catch-email-pro",
+  "type": "wordpress-plugin",
+  "description": "Pro add-on for Hide & Catch Email: email verification, a submissions log and column, and a Hidden Content block.",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://frosty.media/plugins/wordpress-lead-generation/",
+  "authors": [
+    {
+      "name": "Austin Passy",
+      "email": "367897+thefrosty@users.noreply.github.com",
+      "homepage": "https://austin.passy.co",
+      "role": "Developer"
+    }
+  ],
+  "keywords": [
+    "wordpress",
+    "wordpress-plugin",
+    "lead-generation",
+    "gated-content"
+  ],
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true
+    },
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.4.1"
+    },
+    "preferred-install": "dist",
+    "sort-packages": true
+  },
+  "require": {
+    "php": "^8.4",
+    "composer/installers": "~2.0",
+    "thefrosty/wp-utilities": "^4.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "HideAndCatchEmailPro\\": "src/"
+    }
+  },
+  "scripts": {
+    "lint": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l"
+  }
 }
