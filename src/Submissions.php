@@ -192,7 +192,7 @@ final class Submissions
     }
 
     /**
-     * Ten characters, no look-alikes (0/O, 1/I), easy to type from an email.
+     * Ten characters without the easily confused 0/O and 1/I, so it is easy to type from an email.
      * @return string
      */
     private function generateKey(): string
