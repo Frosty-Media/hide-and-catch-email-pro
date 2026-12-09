@@ -20,7 +20,8 @@
   ],
   "config": {
     "allow-plugins": {
-      "composer/installers": true
+      "composer/installers": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true
     },
     "optimize-autoloader": true,
     "platform": {
@@ -34,12 +35,27 @@
     "composer/installers": "~2.0",
     "thefrosty/wp-utilities": "^4.4"
   },
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
+    "phpcompatibility/php-compatibility": "*",
+    "slevomat/coding-standard": "~8.8",
+    "squizlabs/php_codesniffer": "^3.2",
+    "thefrosty/wp-utilities-dev": "dev-main",
+    "wp-coding-standards/wpcs": "^3.4"
+  },
   "autoload": {
     "psr-4": {
       "HideAndCatchEmailPro\\": "src/"
     }
   },
   "scripts": {
-    "lint": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l"
+    "install-codestandards": "Dealerdirect\\Composer\\Plugin\\Installers\\PHPCodeSniffer\\Plugin::run",
+    "lint": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l",
+    "phpcs": "bash ./vendor/bin/phpcs.sh --standard=phpcs-ruleset.xml",
+    "phpcs:fix": "bash ./vendor/bin/phpcbf.sh --standard=phpcs-ruleset.xml",
+    "tests": [
+      "@lint",
+      "@phpcs"
+    ]
   }
 }

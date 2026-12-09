@@ -1,4 +1,47 @@
-/vendor/
+# Build and Release Folders
+bin-debug/
+bin-release/
+bower_components/
+data/
+node_modules/
+tests/results/
+tests/clover.xml
+vendor/
+wordpress/
 composer.lock
+
+!data/.gitkeep
+
+# Numerous always-ignore extensions
+*.diff
+*.err
+*.orig
+*.log
+*.rej
+*.swo
+*.swp
+*.vi
+*~
+
+# OS or Editor folders
 .DS_Store
-/.idea/
+.cache
+.project
+.settings
+nbproject
+thumbs.db
+Thumbs.db
+Desktop.ini
+
+# Folders to ignore
+.hg
+.svn
+publish
+.idea
+
+# Tooling output
+phpcs-report.xml
+.phpunit.cache
+
+# Plugin zip from bin/build-zip.sh
+/hide-and-catch-email-pro.zip

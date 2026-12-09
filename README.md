@@ -69,6 +69,16 @@ Yes. The settings box appears in the editor sidebar and the Hidden Content (Emai
 
 One year by default. Change it with the `hace_cookie_lifetime` filter.
 
+## Development
+
+```sh
+composer install
+composer tests      # php -l on every file, then PHPCS on the files you changed
+composer phpcs:fix  # fix what PHPCBF can
+```
+
+PHPCS uses `phpcs-ruleset.xml` (PSR-12, WordPress-Docs, Slevomat and PHPCompatibility for PHP 8.4+). CI runs it on the changed files of every pull request, on PHP 8.4 and 8.5.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
