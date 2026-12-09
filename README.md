@@ -3,7 +3,7 @@
 **Contributors:** austyfrosty
 **Requires at least:** 6.7
 **Tested up to:** 7.2
-**Requires PHP:** 8.3
+**Requires PHP:** 8.4
 **Requires Plugins:** [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) 1.0.0 or newer
 **Version:** 2.0.0
 **License:** [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -46,8 +46,14 @@ Visitors who unlock a post receive a `hace_unlocked_{post ID}` cookie, and visit
 ## Installation
 
 1. Install and activate the free [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) plugin.
-2. Upload the `hide-and-catch-email-pro` folder to `/wp-content/plugins/` and activate it.
+2. Download `hide-and-catch-email-pro.zip` from the [latest release](https://github.com/Frosty-Media/hide-and-catch-email-pro/releases/latest), then upload it under **Plugins → Add New → Upload Plugin** and activate it.
 3. Edit a post and use the Hide & Catch Email box, or add the Hidden Content (Email Gate) block.
+
+Installing from a clone of this repository? Run `composer install --no-dev` in the plugin folder first, so its dependencies (`vendor/`) are in place.
+
+### Updates
+
+Installs from the release zip are updated from this repository's GitHub releases: WordPress shows new versions on the Plugins screen like any other update. Installs with Composer (`composer require frosty-media/hide-and-catch-email-pro`) don't bundle `vendor/`, so WordPress update checks and auto-updates are turned off for them and Composer handles updates.
 
 ## Frequently Asked Questions
 
@@ -66,6 +72,17 @@ Yes. The settings box appears in the editor sidebar and the Hidden Content (Emai
 ### How long does a post stay unlocked?
 
 One year by default. Change it with the `hace_cookie_lifetime` filter.
+
+## Development
+
+```sh
+composer install
+composer tests      # php -l on every file, then PHPCS on the files you changed
+composer phpcs:fix  # fix what PHPCBF can
+bash bin/build-zip.sh  # after composer install --no-dev: builds hide-and-catch-email-pro.zip
+```
+
+PHPCS uses `phpcs-ruleset.xml` (PSR-12, WordPress-Docs, Slevomat and PHPCompatibility for PHP 8.4+). CI runs it on the changed files of every pull request, on PHP 8.4 and 8.5, and builds the plugin zip. Publishing a GitHub release attaches the zip to it.
 
 ## Changelog
 

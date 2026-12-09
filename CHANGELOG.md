@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [2.0.0] - 2026-12-09
 
-Rebuilt for PHP 8.3+ and WordPress 6.7+ as an add-on for the free [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) plugin.
+Rebuilt for PHP 8.4+ and WordPress 6.7+ as an add-on for the free [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) plugin.
 
 ### Added
 
@@ -18,6 +18,7 @@ Rebuilt for PHP 8.3+ and WordPress 6.7+ as an add-on for the free [Hide & Catch 
 - "Use a different email" link on the verification step.
 - Rate limiting and accessible, inline error messages.
 - Overridable `form-verify.php` template (copy it to `your-theme/hide-and-catch-email/`).
+- Updates from [GitHub releases](https://github.com/Frosty-Media/hide-and-catch-email-pro/releases): each release attaches `hide-and-catch-email-pro.zip`, with its dependencies bundled. Composer installs leave updates to Composer.
 
 ### Changed
 
@@ -25,6 +26,7 @@ Rebuilt for PHP 8.3+ and WordPress 6.7+ as an add-on for the free [Hide & Catch 
 - Dependency-free JavaScript: jQuery, jquery.form and jquery.cookie removed. Forms submit through the REST API and still work without JavaScript.
 - Verification keys are case-insensitive and allow 5 attempts per key.
 - Text domain is now `hide-and-catch-email-pro`.
+- Built on [wp-utilities](https://github.com/thefrosty/wp-utilities): Composer autoloading and `PluginFactory` hook providers replace the custom autoloader, and the `HACE_PRO_VERSION` and `HACE_PRO_DIR` constants are removed.
 - Existing settings and submission logs are kept. Visitors unlocked by 1.x need to verify again.
 
 ### Removed
