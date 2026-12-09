@@ -47,7 +47,8 @@ Visitors who unlock a post receive a `hace_unlocked_{post ID}` cookie, and visit
 
 1. Install and activate the free [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) plugin.
 2. Download `hide-and-catch-email-pro.zip` from the [latest release](https://github.com/Frosty-Media/hide-and-catch-email-pro/releases/latest), then upload it under **Plugins → Add New → Upload Plugin** and activate it.
-3. Edit a post and use the Hide & Catch Email box, or add the Hidden Content (Email Gate) block.
+3. Go to **Settings → Hide & Catch Email Pro**, enter your license key from [Frosty Media](https://frosty.media/) and click **Activate License**. Pro's features stay off until the license is active.
+4. Edit a post and use the Hide & Catch Email box, or add the Hidden Content (Email Gate) block.
 
 Installing from a clone of this repository? Run `composer install --no-dev` in the plugin folder first, so its dependencies (`vendor/`) are in place.
 
@@ -83,6 +84,10 @@ bash bin/build-zip.sh  # after composer install --no-dev: builds hide-and-catch-
 ```
 
 PHPCS uses `phpcs-ruleset.xml` (PSR-12, WordPress-Docs, Slevomat and PHPCompatibility for PHP 8.4+). CI runs it on the changed files of every pull request, on PHP 8.4 and 8.5, and builds the plugin zip. Publishing a GitHub release attaches the zip to it.
+
+### What happens without a license?
+
+Until a valid license is activated (or after it expires or is deactivated), Pro's features are off and admins see a notice linking to the License settings. Posts that already use the Hidden Content (Email Gate) block stay hidden behind the free plugin's form, but the block can't be added to new content. The license is checked against the store weekly.
 
 ## Changelog
 

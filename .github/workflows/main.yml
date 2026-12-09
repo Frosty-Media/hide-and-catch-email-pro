@@ -87,6 +87,6 @@ jobs:
       - name: Verify plugin zip contents
         run: |
           unzip -l hide-and-catch-email-pro.zip > zip-contents.txt
-          for file in hide-catch-email-pro.php vendor/autoload.php vendor/thefrosty/wp-utilities/src/WpAdmin/GitHubUpdateChecker.php src/Pro.php blocks/gate/block.json blocks/gate/index.js blocks/gate/render.php templates/form-verify.php; do
+          for file in hide-catch-email-pro.php vendor/autoload.php vendor/thefrosty/wp-utilities/src/WpAdmin/GitHubUpdateChecker.php vendor/dwnload/edd-software-license-manager/views/license.php src/Pro.php blocks/gate/block.json blocks/gate/index.js blocks/gate/render.php templates/form-verify.php; do
             grep -q " hide-and-catch-email-pro/${file}$" zip-contents.txt || { echo "Missing ${file}"; cat zip-contents.txt; exit 1; }
           done
