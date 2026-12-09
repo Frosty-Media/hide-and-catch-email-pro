@@ -46,15 +46,13 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 
 $plugin = PluginFactory::create(Pro::PLUGIN_SLUG, __FILE__);
 
-if (is_admin() || wp_doing_ajax() || wp_doing_cron()) {
-    // Composer installs are updated by Composer, so keep WordPress from offering or auto-installing updates.
-    $is_composer_install = Composer::isComposerInstall($plugin);
-    $plugin
-        ->addIfCondition(DisablePluginUpdateCheck::class, $is_composer_install)
-        ->addIfCondition(DisablePluginAutoUpdates::class, $is_composer_install)
-        ->addIfCondition(CoreRequirementNotice::class, is_admin())
-        ->add(new GitHubUpdateChecker(Pro::GITHUB_REPOSITORY));
-}
+// Composer installs are updated by Composer, so keep WordPress from offering or auto-installing updates.
+$is_composer_install = Composer::isComposerInstall($plugin);
+$plugin
+    ->addIfCondition(DisablePluginUpdateCheck::class, $is_composer_install)
+    ->addIfCondition(DisablePluginAutoUpdates::class, $is_composer_install)
+    ->add(new CoreRequirementNotice())
+    ->add(new GitHubUpdateChecker(Pro::GITHUB_REPOSITORY));
 
 // The free plugin fires this once its services are ready; Pro's features all build on them.
 add_action('hace_loaded', static function (Core $core) use ($plugin): void {
