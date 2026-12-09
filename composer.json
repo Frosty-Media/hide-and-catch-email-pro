@@ -33,7 +33,7 @@
   "require": {
     "php": "^8.4",
     "composer/installers": "~2.0",
-    "dwnload/edd-software-license-manager": "^2.3.3",
+    "dwnload/edd-software-license-manager": "^3.0.0",
     "dwnload/wp-settings-api": "^4.2",
     "thefrosty/wp-utilities": "^4.4"
   },
