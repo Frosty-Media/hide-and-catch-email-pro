@@ -1,12 +1,12 @@
 # Hide & Catch Email Pro
 
-**Contributors:** austyfrosty
-**Requires at least:** 6.7
-**Tested up to:** 7.2
-**Requires PHP:** 8.4
-**Requires Plugins:** [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) 1.0.0 or newer
-**Version:** 2.0.0
-**License:** [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)
+**Contributors:** thefrosty  
+**Requires at least:** 6.7  
+**Tested up to:** 7.2  
+**Requires PHP:** 8.4  
+**Requires Plugins:** [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) 1.0.0 or newer  
+**Version:** 2.0.0  
+**License:** [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)  
 
 Hide a post's content, or any part of it, behind an email-capture form, with email verification and a submissions log.
 
