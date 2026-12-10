@@ -116,7 +116,7 @@ final class Verification extends AbstractHookProvider
         // phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable
         if (isset($_GET[self::QUERY_RESTART])) {
             $post_id = absint($_GET[self::QUERY_RESTART]);
-            $this->core->access->clear_cookie(self::PENDING_COOKIE . $post_id);
+            $this->core->access->clearCookie(self::PENDING_COOKIE . $post_id);
             wp_safe_redirect((string)(get_permalink($post_id) ?: home_url('/')));
             exit;
         }
@@ -158,7 +158,7 @@ final class Verification extends AbstractHookProvider
      */
     private function start(WP_Post $post, array $data): Result
     {
-        $errors = $this->core->handler->validate_details($data);
+        $errors = $this->core->handler->validateDetails($data);
 
         if ($errors) {
             return Result::error(
@@ -179,9 +179,9 @@ final class Verification extends AbstractHookProvider
             );
         }
 
-        $this->core->access->set_cookie(
+        $this->core->access->setCookie(
             self::PENDING_COOKIE . $post->ID,
-            $this->core->access->signed_value($post->ID, (string)$submission['id']),
+            $this->core->access->signedValue($post->ID, (string)$submission['id']),
             time() + DAY_IN_SECONDS
         );
 
@@ -242,7 +242,7 @@ final class Verification extends AbstractHookProvider
             'send_copy' => !empty($submission['send_copy']),
         ];
 
-        $this->core->access->clear_cookie(self::PENDING_COOKIE . $post->ID);
+        $this->core->access->clearCookie(self::PENDING_COOKIE . $post->ID);
 
         if (!$newly_verified) {
             $this->core->access->unlock($post->ID, $data['name']);
@@ -259,7 +259,7 @@ final class Verification extends AbstractHookProvider
      */
     private function pendingId(int $post_id): string
     {
-        return sanitize_key($this->core->access->read_signed_cookie(self::PENDING_COOKIE . $post_id, $post_id) ?? '');
+        return sanitize_key($this->core->access->readSignedCookie(self::PENDING_COOKIE . $post_id, $post_id) ?? '');
     }
 
     /**
@@ -273,7 +273,7 @@ final class Verification extends AbstractHookProvider
         $mailer = $this->core->mailer;
         $link = '';
 
-        if ($this->core->settings->is_enabled($post->ID, Features::SETTING_LINK)) {
+        if ($this->core->settings->isEnabled($post->ID, Features::SETTING_LINK)) {
             $link = sprintf(
                 /* translators: %s: URL. */
                 __('Or open this link to continue: %s', 'hide-and-catch-email-pro'),
@@ -320,7 +320,7 @@ If you didn\'t request this, you can ignore this email.
                 '###HASH###' => (string)$submission['hash'], // 1.x placeholder.
                 '###LINK###' => $link,
                 '###EMAIL###' => (string)$submission['email'],
-                '###SITENAME###' => $mailer->site_name(),
+                '###SITENAME###' => $mailer->siteName(),
                 '###SITEURL###' => home_url('/'),
             ]
         );
@@ -328,7 +328,7 @@ If you didn\'t request this, you can ignore this email.
         return wp_mail(
             (string)$submission['email'],
             /* translators: %s: site name. */
-            sprintf(__('[%s] Verify your email', 'hide-and-catch-email-pro'), $mailer->site_name()),
+            sprintf(__('[%s] Verify your email', 'hide-and-catch-email-pro'), $mailer->siteName()),
             $body
         );
     }

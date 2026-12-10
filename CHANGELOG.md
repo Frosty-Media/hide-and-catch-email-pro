@@ -27,7 +27,7 @@ Rebuilt for PHP 8.4+ and WordPress 6.7+ as an add-on for the free [Hide & Catch 
 - Dependency-free JavaScript: jQuery, jquery.form and jquery.cookie removed. Forms submit through the REST API and still work without JavaScript.
 - Verification keys are case-insensitive and allow 5 attempts per key.
 - Text domain is now `hide-and-catch-email-pro`.
-- Built on [wp-utilities](https://github.com/thefrosty/wp-utilities): Composer autoloading and `PluginFactory` hook providers replace the custom autoloader, and the `HACE_PRO_VERSION` and `HACE_PRO_DIR` constants are removed.
+- Built on [wp-utilities](https://github.com/thefrosty/wp-utilities): Composer autoloading and `PluginFactory` hook providers replace the custom autoloader, and the `HACE_PRO_DIR` constant is removed.
 - Existing settings and submission logs are kept. Visitors unlocked by 1.x need to verify again.
 
 ### Removed

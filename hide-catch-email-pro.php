@@ -47,6 +47,9 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     require_once __DIR__ . '/vendor/autoload.php';
 }
 
+// The free plugin checks this to hide its "Get Pro" note.
+define('HACE_PRO_VERSION', Pro::VERSION);
+
 $plugin = PluginFactory::create(Pro::PLUGIN_SLUG, __FILE__);
 
 // Composer installs are updated by Composer, so keep WordPress from offering or auto-installing updates.
