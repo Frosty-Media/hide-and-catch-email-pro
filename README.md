@@ -16,7 +16,7 @@ Replace the content of any public post type with a short form. Visitors who are 
 
 Pro is an add-on for the free [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) plugin, which must be installed and active. It adds:
 
-- **Hide part of a post:** use the **Hidden Content (Email Gate)** block around any blocks. Change the text above the form in the block's sidebar settings.
+- **Hide part of a post:** use the **Hidden Content (Email Gate)** block around any blocks. Change the text above the form in the block's sidebar settings. The block can be used once per post: one submission unlocks everything hidden on the post, so to hide several sections, put them in one block or hide the whole post.
 - **Email verification:** visitors receive a key by email (and, optionally, a one-click link) before the content unlocks. Keys are case-insensitive and allow 5 attempts.
 - **Submissions log:** every request is listed on the post's edit screen, with verified/pending status and bulk delete.
 - **Submissions column:** a count bubble on the posts list (like the Comments column) shows verified submissions, with pending ones in red. Click it to jump to the log.

@@ -12,7 +12,7 @@ Rebuilt for PHP 8.4+ and WordPress 6.7+ as an add-on for the free [Hide & Catch 
 
 ### Added
 
-- "Hidden Content (Email Gate)" block (`hace/gate`). Wrap any blocks to hide them behind the form.
+- "Hidden Content (Email Gate)" block (`hace/gate`). Wrap any blocks to hide them behind the form. One per post, since a submission unlocks everything hidden on the post; posts with more than one get an editor notice offering to hide the whole post instead.
 - Submissions count column on the posts list, styled like the Comments column.
 - Optional one-click verification link in the verification email.
 - "Use a different email" link on the verification step.
