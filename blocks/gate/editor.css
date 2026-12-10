@@ -15,3 +15,11 @@
 	text-transform: uppercase;
 	opacity: 0.75;
 }
+
+.hace-gate-editor__notice {
+	margin: 0 0 0.75em;
+}
+
+.hace-gate-editor__notice p {
+	margin-block: 0 0.5em;
+}
