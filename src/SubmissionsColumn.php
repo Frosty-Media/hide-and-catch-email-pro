@@ -101,7 +101,7 @@ final class SubmissionsColumn extends AbstractHookProvider
         $pending = count($rows) - $verified;
         $post = get_post($post_id);
 
-        if (!$rows && !($post instanceof WP_Post && $this->core->gate->is_gated_post($post))) {
+        if (!$rows && !($post instanceof WP_Post && $this->core->gate->isGatedPost($post))) {
             printf(
                 '<span aria-hidden="true">&#8212;</span><span class="screen-reader-text">%s</span>',
                 esc_html__('Not gated', 'hide-and-catch-email-pro')

@@ -50,7 +50,7 @@ final class SubmissionsMetaBox extends AbstractHookProvider
             return;
         }
 
-        if (!$this->core->gate->is_gated_post($post) && !$this->submissions->all($post->ID)) {
+        if (!$this->core->gate->isGatedPost($post) && !$this->submissions->all($post->ID)) {
             return;
         }
 
