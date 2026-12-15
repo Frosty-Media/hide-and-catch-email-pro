@@ -142,29 +142,6 @@ final class SubmissionsColumn extends AbstractHookProvider
     }
 
     /**
-     * Print one count bubble: a link to the submissions log when there is one.
-     * @param string $class_name CSS classes.
-     * @param string $link Edit link, or ''.
-     * @param int $count Count to show.
-     * @param string $text Screen reader text.
-     */
-    private function printBubble(string $class_name, string $link, int $count, string $text): void
-    {
-        $inner = sprintf(
-            '<span aria-hidden="true">%s</span><span class="screen-reader-text">%s</span>',
-            esc_html(number_format_i18n($count)),
-            esc_html($text)
-        );
-
-        if ($link === '') {
-            printf('<span class="%s">%s</span>', esc_attr($class_name), $inner);
-            return;
-        }
-
-        printf('<a class="%s" href="%s">%s</a>', esc_attr($class_name), esc_url($link), $inner);
-    }
-
-    /**
      * Bubble styles, modelled on the core Comments column.
      * @param string $hook_suffix Admin page.
      */
@@ -202,5 +179,28 @@ a.hace-count-pending:hover, a.hace-count-pending:focus { background: #b32d2e; co
         wp_register_style(self::STYLE_HANDLE, false, [], Pro::VERSION);
         wp_enqueue_style(self::STYLE_HANDLE);
         wp_add_inline_style(self::STYLE_HANDLE, $css);
+    }
+
+    /**
+     * Print one count bubble: a link to the submissions log when there is one.
+     * @param string $class_name CSS classes.
+     * @param string $link Edit link, or ''.
+     * @param int $count Count to show.
+     * @param string $text Screen reader text.
+     */
+    private function printBubble(string $class_name, string $link, int $count, string $text): void
+    {
+        $inner = sprintf(
+            '<span aria-hidden="true">%s</span><span class="screen-reader-text">%s</span>',
+            esc_html(number_format_i18n($count)),
+            esc_html($text)
+        );
+
+        if ($link === '') {
+            printf('<span class="%s">%s</span>', esc_attr($class_name), $inner);
+            return;
+        }
+
+        printf('<a class="%s" href="%s">%s</a>', esc_attr($class_name), esc_url($link), $inner);
     }
 }

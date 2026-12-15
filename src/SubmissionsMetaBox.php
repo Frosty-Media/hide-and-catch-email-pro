@@ -40,30 +40,6 @@ final class SubmissionsMetaBox extends AbstractHookProvider
     }
 
     /**
-     * Show the box on gated posts and on any post that already has submissions.
-     * @param string $post_type Post type.
-     * @param mixed $post Post.
-     */
-    protected function addMetaBox(string $post_type, mixed $post): void
-    {
-        if (!$post instanceof WP_Post || !is_post_type_viewable($post_type)) {
-            return;
-        }
-
-        if (!$this->core->gate->isGatedPost($post) && !$this->submissions->all($post->ID)) {
-            return;
-        }
-
-        add_meta_box(
-            self::ID,
-            __('Hide & Catch Email Submissions', 'hide-and-catch-email-pro'),
-            [$this, 'render'],
-            $post_type,
-            'normal'
-        );
-    }
-
-    /**
      * Render the table.
      * @param WP_Post $post Post.
      */
@@ -161,6 +137,30 @@ final class SubmissionsMetaBox extends AbstractHookProvider
             <?php esc_html_e('Tick submissions and update the post to delete them.', 'hide-and-catch-email-pro'); ?>
         </p>
         <?php
+    }
+
+    /**
+     * Show the box on gated posts and on any post that already has submissions.
+     * @param string $post_type Post type.
+     * @param mixed $post Post.
+     */
+    protected function addMetaBox(string $post_type, mixed $post): void
+    {
+        if (!$post instanceof WP_Post || !is_post_type_viewable($post_type)) {
+            return;
+        }
+
+        if (!$this->core->gate->isGatedPost($post) && !$this->submissions->all($post->ID)) {
+            return;
+        }
+
+        add_meta_box(
+            self::ID,
+            __('Hide & Catch Email Submissions', 'hide-and-catch-email-pro'),
+            [$this, 'render'],
+            $post_type,
+            'normal'
+        );
     }
 
     /**
