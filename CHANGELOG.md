@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Require `dwnload/wp-settings-api` `^4.3`.
+
 ## [2.0.0] - 2026-12-09
 
 Rebuilt for PHP 8.4+ and WordPress 6.7+ as an add-on for the free [Hide & Catch Email](https://wordpress.org/plugins/hide-and-catch-email/) plugin.
