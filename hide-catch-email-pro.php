@@ -3,7 +3,7 @@
  * Plugin Name: Hide & Catch Email Pro
  * Plugin URI: https://frosty.media/plugins/wordpress-lead-generation/
  * Description: Adds email verification, a submissions log, a submissions column and a "Hidden content" block to Hide & Catch Email.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Austin Passy
  * Author URI: https://austin.passy.co
  * Requires at least: 6.7
