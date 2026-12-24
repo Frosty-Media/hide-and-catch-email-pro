@@ -80,7 +80,7 @@ One year by default. Change it with the `hace_cookie_lifetime` filter.
 composer install
 composer tests      # php -l on every file, then PHPCS on the files you changed
 composer phpcs:fix  # fix what PHPCBF can
-bash bin/build-zip.sh  # after composer install --no-dev: builds hide-and-catch-email-pro.zip
+vendor/bin/plugin-zip.sh  # builds build/hide-and-catch-email-pro.zip from the last commit
 ```
 
 PHPCS uses `phpcs-ruleset.xml`, which applies the shared [`TheFrostyCodingStandard`](https://github.com/thefrosty/coding-standard) (PSR-12, WordPress-Docs, Slevomat and PHPCompatibility) for PHP 8.4+. CI runs it on the changed files of every pull request, on PHP 8.4 and 8.5, and builds the plugin zip. Publishing a GitHub release attaches the zip to it.
