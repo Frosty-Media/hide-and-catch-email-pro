@@ -83,7 +83,7 @@ composer phpcs:fix  # fix what PHPCBF can
 vendor/bin/plugin-zip.sh  # builds build/hide-and-catch-email-pro.zip from the last commit
 ```
 
-PHPCS uses `phpcs-ruleset.xml`, which applies the shared [`TheFrostyCodingStandard`](https://github.com/thefrosty/coding-standard) (PSR-12, WordPress-Docs, Slevomat and PHPCompatibility) for PHP 8.4+. CI runs it on the changed files of every pull request, on PHP 8.4 and 8.5, and builds the plugin zip. Publishing a GitHub release attaches the zip to it.
+PHPCS uses `phpcs-ruleset.xml`, which applies the shared [`TheFrostyCodingStandard`](https://github.com/thefrosty/coding-standard) (PSR-12, WordPress-Docs, Slevomat and PHPCompatibility) for PHP 8.4+. CI runs it on the changed files of every pull request, on PHP 8.4 and 8.5, and builds the plugin zip. Merging a `release/<version>` branch publishes that version's GitHub release with the zip, and updates the store. Its version has to be the one in the plugin's header.
 
 ### What happens without a license?
 
